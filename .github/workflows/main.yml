@@ -26,14 +26,29 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
-      - name: Apply WiFi plugin, icon and permissions
+      - name: Copy plugin and icon
         run: |
-          PKG=android/app/src/main/java/net/crazynet/crazywifi
-          mkdir -p "$PKG"
-          cp android-plugin/*.java "$PKG/"
+          mkdir -p android/app/src/main/java/net/crazynet/crazywifi
+          cp android-plugin/*.java android/app/src/main/java/net/crazynet/crazywifi/
           cp -r android-overrides/res/. android/app/src/main/res/
-          MANIFEST=android/app/src/main/AndroidManifest.xml
-          python3 - "$MANIFEST" <<'PY'
-          import sys
-          p = sys.argv[1]
-          s = open(p, encoding="utf-8").read()
+
+      - name: Add permissions
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />#' $M
+          grep "uses-permission" $M
+
+      - name: Sync web files
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Crazy-WIFI-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
