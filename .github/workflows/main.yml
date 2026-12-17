@@ -1,0 +1,39 @@
+name: Build Crazy WIFI APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install npm packages
+        run: npm install
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Apply WiFi plugin, icon and permissions
+        run: |
+          PKG=android/app/src/main/java/net/crazynet/crazywifi
+          mkdir -p "$PKG"
+          cp android-plugin/*.java "$PKG/"
+          cp -r android-overrides/res/. android/app/src/main/res/
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          python3 - "$MANIFEST" <<'PY'
+          import sys
+          p = sys.argv[1]
+          s = open(p, encoding="utf-8").read()
