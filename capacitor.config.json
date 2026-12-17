@@ -1,0 +1,7 @@
+{
+  "appId": "net.crazynet.crazywifi",
+  "appName": "Crazy WIFI",
+  "webDir": "www",
+  "backgroundColor": "#0b1030",
+  "server": { "androidScheme": "https" }
+}

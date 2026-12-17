@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="bn" data-theme="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<title>Crazy WIFI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg"></div>
+
+<main id="home" class="screen">
+  <header>
+    <div class="logo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5.5 12.5a10 10 0 0113 0M9 16a5 5 0 016 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.6" fill="#fff"/></svg></div>
+    <h1>Crazy WIFI</h1>
+    <button id="btnSound" class="gbtn" aria-label="সাউন্ড চালু বা বন্ধ"><svg id="sndIcon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"></svg></button>
+    <button id="btnSettings" class="gbtn" aria-label="সেটিংস"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M19.4 13a7.6 7.6 0 000-2l2-1.6a.5.5 0 00.1-.6l-1.9-3.3a.5.5 0 00-.6-.2l-2.4 1a7.4 7.4 0 00-1.7-1l-.4-2.5a.5.5 0 00-.5-.4h-3.8a.5.5 0 00-.5.4l-.4 2.5a7.4 7.4 0 00-1.7 1l-2.4-1a.5.5 0 00-.6.2L2.5 8.8a.5.5 0 00.1.6l2 1.6a7.6 7.6 0 000 2l-2 1.6a.5.5 0 00-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 00-.1-.6l-2-1.6zM12 15.5A3.5 3.5 0 1112 8.5a3.5 3.5 0 010 7z"/></svg></button>
+  </header>
+
+  <section class="card center">
+    <svg id="radar" viewBox="0 0 220 220" role="img" aria-label="রাউটার ও আপনার ফোনের অবস্থান">
+      <defs>
+        <radialGradient id="rbg"><stop offset="0" stop-color="currentColor" stop-opacity=".38"/><stop offset="1" stop-color="#0b1030" stop-opacity=".5"/></radialGradient>
+        <linearGradient id="rt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+      </defs>
+      <circle cx="110" cy="110" r="104" fill="url(#rbg)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+      <circle cx="110" cy="110" r="72" class="ring"/>
+      <circle cx="110" cy="110" r="38" class="ring"/>
+      <circle class="rp" cx="110" cy="110" r="14"/>
+      <circle class="rp" style="animation-delay:1s" cx="110" cy="110" r="14"/>
+      <circle class="rp" style="animation-delay:2s" cx="110" cy="110" r="14"/>
+      <line id="link" x1="110" y1="110" x2="111" y2="110"/>
+      <path d="M96 100l-6-16M124 100l6-16" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="90" y="99" width="40" height="22" rx="7" fill="url(#rt)" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="100" cy="110" r="2.4" fill="#fff"/><circle cx="110" cy="110" r="2.4" fill="#fde68a"/><circle cx="120" cy="110" r="2.4" fill="#67e8f9"/>
+      <g transform="translate(110 110)"><g id="dev">
+        <circle class="pp" r="8"/>
+        <circle r="8" fill="currentColor" stroke="#fff" stroke-width="2"/>
+        <text y="26" text-anchor="middle">আপনার ফোন</text>
+      </g></g>
+    </svg>
+    <div class="pill"><b id="dbm">--</b><small>dBm</small><span id="lvl" class="lvl">...</span></div>
+    <div id="near" class="muted"></div>
+    <div id="netinfo" class="muted small"></div>
+    <div id="beepBanner" class="beep hidden">বীপ বাজছে — রাউটারের কাছে আসুন</div>
+    <div id="demo" class="demo hidden">
+      <input type="range" id="demoRange" min="-95" max="-30" value="-45" aria-label="ডেমো সিগন্যাল">
+      <p>ডেমো মোড: ব্রাউজারে WiFi এর dBm পড়া যায় না, তাই স্লাইডার দিয়ে পরীক্ষা করুন। আসল dBm শুধু APK অ্যাপে দেখাবে।</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>স্পীড বিশ্লেষণ</h2><button id="btnTest" class="link">আবার টেস্ট</button></div>
+    <div class="stats">
+      <div><b id="sDown" style="color:#67e8f9">--</b><small>ডাউনলোড Mbps</small></div>
+      <div><b id="sUp" style="color:#f9a8d4">--</b><small>আপলোড Mbps</small></div>
+      <div><b id="sPing" style="color:#fde68a">--</b><small>পিং ms</small></div>
+    </div>
+    <p id="msg" class="msg"></p>
+  </section>
+
+  <section class="card">
+    <h2>সাইট স্ট্যাটাস</h2>
+    <div id="sites"></div>
+  </section>
+
+  <section class="card company">
+    <div class="cn">CN</div>
+    <div class="cinfo"><b id="cName"></b><small id="cIp">আইপি তথ্য লোড হচ্ছে...</small><small id="cOwn" class="own hidden">✓ আমাদের নেটওয়ার্কে আছেন</small></div>
+    <a id="cCall" class="call" aria-label="হেল্পলাইনে কল করুন"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+  </section>
+</main>
+
+<main id="settings" class="screen hidden">
+  <header>
+    <button id="btnBack" class="gbtn" aria-label="পিছনে"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h1>সেটিংস</h1>
+  </header>
+  <section class="card">
+    <label class="srow"><span><b>ডার্ক মোড</b><small>ডিফল্ট রঙিন গ্লাস থিমের বদলে গাঢ় থিম</small></span><input type="checkbox" id="swDark" class="sw"></label>
+    <label class="srow"><span><b>বীপ সাউন্ড</b><small>সিগন্যাল খুব খারাপ হলে বীপ বাজবে</small></span><input type="checkbox" id="swSound" class="sw"></label>
+  </section>
+  <section class="card">
+    <h2>সিগন্যাল গাইড</h2>
+    <div class="grow"><span class="dot" style="background:#34d399"></span><b>চমৎকার</b><i>-30 থেকে -50 dBm</i></div>
+    <div class="grow"><span class="dot" style="background:#22d3ee"></span><b>ভালো</b><i>-50 থেকে -65 dBm</i></div>
+    <div class="grow"><span class="dot" style="background:#fb923c"></span><b>দুর্বল</b><i>-65 থেকে -75 dBm</i></div>
+    <div class="grow"><span class="dot" style="background:#f43f5e"></span><b>খুব খারাপ</b><i>-75 এর নিচে</i></div>
+  </section>
+  <section class="card"><p class="muted small" id="about"></p></section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
